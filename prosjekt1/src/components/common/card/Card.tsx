@@ -1,46 +1,34 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './Card.module.css';
 import { Favorite, FavoriteFilled } from '@carbon/icons-react';
 import { Badge } from '@/components/ui/badge/Badge';
+import { addFavorite, getFavorites, removeFavorite } from '@/utils/favorites';
 
 interface CardProps {
     index: number;
     name: string;
-    types: string[];
+    types: { type: { name: string } }[]; // Adjusted type to match the API response
     imageUrl: string;
-    onToggleFavorite?: () => void; // Added prop to notify parent of toggle
+    onToggleFavorite?: () => void; // Optional callback for when favorite is toggled
 }
 
 const Card = ({ index, name, types, imageUrl, onToggleFavorite }: CardProps) => {
     const [isFavourite, setIsFavourite] = useState(false);
 
     useEffect(() => {
-        // Check if the card is a favorite when the component mounts
-        const storedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-        if (storedFavorites.includes(index)) {
-            setIsFavourite(true);
-        }
+        const ids = getFavorites();
+        setIsFavourite(ids.indexOf(index) >= 0);
     }, [index]);
 
     const toggleFavourite = () => {
-        setIsFavourite(!isFavourite);
-
-        // Retrieve the current favorites from localStorage
-        const storedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-
-        let updatedFavorites;
-        if (storedFavorites.includes(index)) {
-            // Remove from favorites
-            updatedFavorites = storedFavorites.filter((favIndex: number) => favIndex !== index);
+        if (isFavourite) {
+            removeFavorite(index);
         } else {
-            // Add to favorites
-            updatedFavorites = [...storedFavorites, index];
+            addFavorite(index);
         }
 
-        // Update localStorage with the new favorites
-        localStorage.setItem('favorites', JSON.stringify(updatedFavorites));
+        setIsFavourite(!isFavourite);
 
-        // Notify parent of the change if onToggleFavorite is provided
         if (onToggleFavorite) {
             onToggleFavorite();
         }
@@ -65,20 +53,13 @@ const Card = ({ index, name, types, imageUrl, onToggleFavorite }: CardProps) => 
                 <p className={styles.pokemonIndex}>#{index}</p>
                 <p className={styles.pokemonName}>{name}</p>
                 <div className={styles.badgeWrapper}>
-                    {types.map((type) => (
-                        <Badge key={type} type={type} />
+                    {types.map(typeObj => (
+                        <Badge key={typeObj.type.name} type={typeObj.type.name} />
                     ))}
                 </div>
             </div>
         </div>
     );
-};
-
-Card.defaultProps = {
-    index: 0,
-    name: 'Unknown',
-    types: [],
-    imageUrl: 'https://via.placeholder.com/150', // Placeholder image
 };
 
 export default Card;
