@@ -35,12 +35,13 @@ const Card = ({ index, name, types, imageUrl }: CardProps) => {
             <div className={styles.pokemonDetails}>
                 <p className={styles.pokemonIndex}>#{index}</p>
                 <p className={styles.pokemonName}>{name}</p>
-            </div>
-            <div className={styles.badgeWrapper}>
+                <div className={styles.badgeWrapper}>
                 {types.map(type => (
                     <Badge type={type} />
                 ))}
             </div>
+            </div>
+            
         </div>
     );
 };
