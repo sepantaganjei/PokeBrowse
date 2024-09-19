@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { useState } from "react";
+import { useState } from 'react';
 import { Menu, CloseLarge } from '@carbon/icons-react';
 import styles from './styles/dropdown.module.css';
 
@@ -13,19 +13,21 @@ const Dropdown = () => {
 
     const getMenuColor = () => {
         switch (location.pathname) {
-            case '/pokemon' || '/favorites':
+            case '/pokemon':
+                return '#2e3440';
+            case '/favorites':
                 return '#2e3440';
             default:
                 return '#e1e4ea';
         }
     };
 
-    return(
+    return (
         <nav className={styles.navbar}>
             <div className={styles.icon}>
                 {isOpen ? (
-                    <CloseLarge size="40" onClick={toggleDropdown} color='white'/>
-                    ) : (
+                    <CloseLarge size="40" onClick={toggleDropdown} color="white" />
+                ) : (
                     <Menu size="40" onClick={toggleDropdown} color={getMenuColor()} />
                 )}
             </div>
@@ -37,9 +39,9 @@ const Dropdown = () => {
                     </NavLink>
                 </li>
                 <li>
-                <NavLink to="/pokemon" className={({ isActive }) => (isActive ? styles.active : '')}>
-                    Pokémon
-                </NavLink>
+                    <NavLink to="/pokemon" className={({ isActive }) => (isActive ? styles.active : '')}>
+                        Pokémon
+                    </NavLink>
                 </li>
                 <li>
                     <NavLink to="/favorites" className={({ isActive }) => (isActive ? styles.active : '')}>
@@ -48,7 +50,7 @@ const Dropdown = () => {
                 </li>
             </ul>
         </nav>
-    )
-}
+    );
+};
 
 export default Dropdown;
